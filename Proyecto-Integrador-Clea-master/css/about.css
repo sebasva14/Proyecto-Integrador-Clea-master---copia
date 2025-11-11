@@ -1,0 +1,122 @@
+/* -------------------------------
+   Estilos generales
+---------------------------------*/
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #d9cfff; /* Morado suave de fondo */
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #6a4baf; /* Morado oscuro para el header */
+  color: white;
+  padding: 25px 0;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  color: black; /* Mantener el título principal en negro */
+}
+
+main {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+h2, h3 {
+  margin-bottom: 20px;
+  color: #4b2e83; /* Morado oscuro para subtítulos */
+}
+
+p {
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+
+/* -------------------------------
+   Secciones
+---------------------------------*/
+section {
+  background-color: #fff; /* Blanco para contrastar */
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  margin-bottom: 40px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* -------------------------------
+   Contadores
+---------------------------------*/
+.contador-container {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  background-color: #e0d4ff; /* Morado muy claro */
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.contador-item {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: #6a4baf; /* Morado base para números */
+  transition: color 0.3s ease;
+}
+
+.contador-item:hover {
+  color: #8e6fd3; /* Morado más claro al pasar el mouse */
+}
+
+.contador-label {
+  font-size: 1.1em;
+  color: #4b2e83;
+  margin-top: 8px;
+}
+
+/* -------------------------------
+   Cómo Funciona
+---------------------------------*/
+.funcionamiento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+.funcionamiento-item {
+  background-color: #f0ebff; /* Morado muy claro */
+  padding: 25px;
+  border-left: 6px solid #6a4baf; /* barra lateral morada */
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.funcionamiento-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* -------------------------------
+   Responsive
+---------------------------------*/
+@media screen and (min-width: 600px) {
+  .funcionamiento {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .funcionamiento {
+    grid-template-columns: 1fr 1fr;
+  }
+}

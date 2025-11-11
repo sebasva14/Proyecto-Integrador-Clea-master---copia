@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma de Idiomas Interactiva</title>
+  <!-- Conexión al CSS externo -->
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+  <header>
+    <h1>Plataforma de Idiomas Interactiva</h1>
+  </header>
+
+  <main>
+    <!-- Sobre Nosotros -->
+    <section id="sobre-nosotros">
+      <h2>Sobre Nosotros</h2>
+      <p>
+        Bienvenido a nuestra plataforma de aprendizaje de idiomas, diseñada para impulsar tus habilidades de lectura y escritura de manera interactiva y efectiva. Nuestro enfoque combina lecciones estructuradas con herramientas prácticas y un chat en vivo, permitiéndote practicar en tiempo real con hablantes nativos y otros estudiantes.
+      </p>
+      <p>
+        Creemos que aprender un idioma no debe ser solo teoría: debe ser una experiencia dinámica y personalizada. Por eso ofrecemos ejercicios adaptativos, correcciones instantáneas y un entorno colaborativo que hace que cada sesión sea motivadora y enriquecedora.
+      </p>
+      <p>
+        Únete a nuestra comunidad y transforma la forma en que aprendes idiomas, conectando con personas alrededor del mundo mientras perfeccionas tus habilidades lingüísticas.
+      </p>
+    </section>
+
+    <!-- Nuestra Misión -->
+    <section id="mision">
+      <h2>Nuestra Misión</h2>
+      <p>
+        Nuestra misión es facilitar el aprendizaje de idiomas de forma interactiva, accesible y efectiva para personas de todas las edades y niveles, fomentando la comunicación global y la comprensión cultural.
+      </p>
+    </section>
+
+    <!-- Nuestra Visión -->
+    <section id="vision">
+      <h2>Nuestra Visión</h2>
+      <p>
+        Ser la comunidad de aprendizaje de idiomas más innovadora y conectada del mundo, donde cada estudiante pueda practicar y mejorar sus habilidades en tiempo real y desarrollar confianza en el uso de nuevos idiomas.
+      </p>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section id="como-funciona">
+      <h2>Cómo Funciona</h2>
+      <div class="funcionamiento">
+        <div class="funcionamiento-item">
+          <h3>1. Registro Rápido</h3>
+          <p>Regístrate en pocos segundos y crea tu perfil de estudiante.</p>
+        </div>
+        <div class="funcionamiento-item">
+          <h3>2. Lecciones Interactivas</h3>
+          <p>Accede a ejercicios de lectura y escritura adaptativos para mejorar paso a paso.</p>
+        </div>
+        <div class="funcionamiento-item">
+          <h3>3. Chat en Vivo</h3>
+          <p>Practica con hablantes nativos y otros estudiantes en tiempo real.</p>
+        </div>
+        <div class="funcionamiento-item">
+          <h3>4. Seguimiento de Progreso</h3>
+          <p>Observa tus avances, recibe correcciones instantáneas y mejora continuamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contadores -->
+    <section id="contador">
+      <h2>Estadísticas de la Plataforma</h2>
+      <div class="contador-container">
+        <div>
+          <div class="contador-item" id="usuarios">0</div>
+          <div class="contador-label">Usuarios Registrados</div>
+        </div>
+        <div>
+          <div class="contador-item" id="idiomas">0</div>
+          <div class="contador-label">Idiomas Disponibles</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script funcional -->
+  <script>
+    function animarContador(id, valorFinal, duracion) {
+      let elemento = document.getElementById(id);
+      let valorActual = 0;
+      let incremento = Math.ceil(valorFinal / (duracion / 50));
+
+      let intervalo = setInterval(() => {
+        valorActual += incremento;
+        if(valorActual >= valorFinal) {
+          valorActual = valorFinal;
+          clearInterval(intervalo);
+        }
+        elemento.textContent = valorActual;
+      }, 50);
+    }
+
+    // Fetch a API (cambiar URL según tu backend)
+    fetch('/api/estadisticas')
+      .then(response => response.json())
+      .then(data => {
+        animarContador('usuarios', data.usuarios, 2000);
+        animarContador('idiomas', data.idiomas, 2000);
+      })
+      .catch(error => {
+        console.error('Error al obtener estadísticas:', error);
+        animarContador('usuarios', 1523, 2000);
+        animarContador('idiomas', 12, 2000);
+      });
+  </script>
+</body>
+</html>
